@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.24.0] - 2026-12-04
+
+### Added
+
+- `JestSDK.Instance.Chat` (`Chat`) — the player's chat rooms in this game. `ListMyRooms()` returns a `ListMyRoomsResponse` whose `Rooms` each carry the `Room` id, `Name` and `HasUnread`, so a game can badge its own chat button. `OpenRoom(string room = null)` opens the platform's chat on one of those rooms, or on the game's own room when none is named, and resolves to an `OpenRoomResponse` whose `Opened` is `false` when the player is not in that room. Your server decides room membership; the SDK cannot change it. Editor mocks list one stand-in room (`private-mock-guild`).
+
 ## [2.23.0] - 2026-10-20
 
 ### Added

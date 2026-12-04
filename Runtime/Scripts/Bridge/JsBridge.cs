@@ -125,6 +125,14 @@ namespace com.jest.sdk
                                     Action<IntPtr, string> onSuccess, Action<IntPtr, string> onError);
 
         [DllImport("__Internal")]
+        private static extern void JS_listMyChatRooms(IntPtr taskPtr, Action<IntPtr, string> onSuccess,
+                                    Action<IntPtr, string> onError);
+
+        [DllImport("__Internal")]
+        private static extern void JS_openChatRoom(IntPtr taskPtr, string room,
+                                    Action<IntPtr, string> onSuccess, Action<IntPtr, string> onError);
+
+        [DllImport("__Internal")]
         private static extern void JS_redirectToGame(string optionsJson);
 
         [DllImport("__Internal")]
@@ -331,6 +339,18 @@ namespace com.jest.sdk
                                     Action<IntPtr, string> onError)
         {
             onSuccess(taskPtr, _bridgeMock.GetShareImageResponse(optionsJson));
+        }
+
+        private static void JS_listMyChatRooms(IntPtr taskPtr, Action<IntPtr, string> onSuccess,
+                                    Action<IntPtr, string> onError)
+        {
+            onSuccess(taskPtr, _bridgeMock.GetListMyChatRoomsResponse());
+        }
+
+        private static void JS_openChatRoom(IntPtr taskPtr, string room, Action<IntPtr, string> onSuccess,
+                                    Action<IntPtr, string> onError)
+        {
+            onSuccess(taskPtr, _bridgeMock.GetOpenChatRoomResponse(room));
         }
 
         private static void JS_redirectToGame(string optionsJson)
@@ -609,6 +629,16 @@ namespace com.jest.sdk
         internal static JestSDKTask<string> ShareImage(string optionsJson)
         {
             return new JestSDKTask<string>((System.IntPtr ptr) => { JS_shareImage(ptr, optionsJson, HandleSuccessString, HandleErrorString); });
+        }
+
+        internal static JestSDKTask<string> ListMyChatRooms()
+        {
+            return new JestSDKTask<string>((System.IntPtr ptr) => { JS_listMyChatRooms(ptr, HandleSuccessString, HandleErrorString); });
+        }
+
+        internal static JestSDKTask<string> OpenChatRoom(string room)
+        {
+            return new JestSDKTask<string>((System.IntPtr ptr) => { JS_openChatRoom(ptr, room, HandleSuccessString, HandleErrorString); });
         }
 
         internal static void RedirectToGame(string optionsJson)

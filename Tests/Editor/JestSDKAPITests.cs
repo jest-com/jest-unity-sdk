@@ -1143,6 +1143,43 @@ namespace com.jest.sdk.Tests
 
         #endregion
 
+        #region Chat Tests
+
+        [Test]
+        public void Chat_ListMyRooms_ParsesRooms()
+        {
+            _mock.listMyChatRoomsResponse = "{\"rooms\":[{\"room\":\"private-guild\",\"name\":\"Guild\",\"hasUnread\":true}]}";
+
+            var result = JestSDK.Instance.Chat.ListMyRooms().GetResult();
+
+            Assert.That(result.Rooms, Has.Length.EqualTo(1));
+            Assert.That(result.Rooms[0].Room, Is.EqualTo("private-guild"));
+            Assert.That(result.Rooms[0].Name, Is.EqualTo("Guild"));
+            Assert.That(result.Rooms[0].HasUnread, Is.True);
+        }
+
+        [Test]
+        public void Chat_OpenRoom_ForwardsRoomAndParsesOpened()
+        {
+            _mock.openChatRoomResponse = "{\"opened\":false}";
+
+            var result = JestSDK.Instance.Chat.OpenRoom("private-guild").GetResult();
+
+            Assert.That(_mock.lastOpenChatRoom, Is.EqualTo("private-guild"));
+            Assert.That(result.Opened, Is.False);
+        }
+
+        [Test]
+        public void Chat_OpenRoom_WithoutRoomSendsEmptyId()
+        {
+            var result = JestSDK.Instance.Chat.OpenRoom().GetResult();
+
+            Assert.That(_mock.lastOpenChatRoom, Is.EqualTo(""));
+            Assert.That(result.Opened, Is.True);
+        }
+
+        #endregion
+
         #region Referrals Tests
 
         [Test]

@@ -221,6 +221,25 @@ namespace com.jest.sdk
         }
 
         /// <summary>
+        /// Returns one stand-in chat room.
+        /// </summary>
+        public string GetListMyChatRoomsResponse()
+        {
+            Debug.Log("[JestSDK] ListMyChatRooms");
+            return "{\"rooms\":[{\"room\":\"private-mock-guild\",\"name\":\"The Guild\",\"hasUnread\":false}]}";
+        }
+
+        /// <summary>
+        /// Logs an open chat room request; only the stand-in room and the game's own room open.
+        /// </summary>
+        public string GetOpenChatRoomResponse(string room)
+        {
+            Debug.Log($"[JestSDK] OpenChatRoom {room}");
+            var opened = string.IsNullOrEmpty(room) || room == "private-mock-guild";
+            return opened ? "{\"opened\":true}" : "{\"opened\":false}";
+        }
+
+        /// <summary>
         /// Logs a redirect to game request to the Unity console.
         /// </summary>
         /// <param name="optionsJson">The redirect options in JSON format.</param>
