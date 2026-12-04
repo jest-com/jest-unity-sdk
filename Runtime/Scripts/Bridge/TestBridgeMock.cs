@@ -285,6 +285,38 @@ namespace com.jest.sdk
         }
 
         /// <summary>
+        /// Raw ListMyChatRooms response JSON. When null, defaults to an empty list.
+        /// </summary>
+        public string listMyChatRoomsResponse { get; set; }
+
+        /// <summary>
+        /// The most recent room id passed to <see cref="GetOpenChatRoomResponse"/>.
+        /// </summary>
+        public string lastOpenChatRoom { get; private set; }
+
+        /// <summary>
+        /// Raw OpenChatRoom response JSON. When null, defaults to opened.
+        /// </summary>
+        public string openChatRoomResponse { get; set; }
+
+        /// <summary>
+        /// Returns the mock chat room list.
+        /// </summary>
+        public string GetListMyChatRoomsResponse()
+        {
+            return listMyChatRoomsResponse ?? "{\"rooms\":[]}";
+        }
+
+        /// <summary>
+        /// Records the requested room and returns the mock response.
+        /// </summary>
+        public string GetOpenChatRoomResponse(string room)
+        {
+            lastOpenChatRoom = room;
+            return openChatRoomResponse ?? "{\"opened\":true}";
+        }
+
+        /// <summary>
         /// Logs a redirect to game request.
         /// </summary>
         /// <param name="optionsJson">The redirect options in JSON format.</param>

@@ -26,6 +26,7 @@ namespace com.jest.sdk.regression
             "notifications",
             "social",
             "social-share-image",
+            "chat",
             "referrals-read",
             "referrals-share",
             "internal",
@@ -157,6 +158,8 @@ namespace com.jest.sdk.regression
                     return RunSocialScenario();
                 case "social-share-image":
                     return RunSocialShareImageScenario(command);
+                case "chat":
+                    return RunChatScenario();
                 case "referrals-read":
                     return RunReferralsReadScenario();
                 case "referrals-share":
@@ -843,6 +846,26 @@ namespace com.jest.sdk.regression
             }
 
             return Task.FromResult(assertions);
+        }
+
+        private static async Task<List<RegressionAssertion>> RunChatScenario()
+        {
+            var assertions = new List<RegressionAssertion>();
+
+            var list = await JestSDK.Instance.Chat.ListMyRooms();
+            assertions.Add(RegressionAssertion.Condition(
+                "chat list my rooms returns a rooms array",
+                list != null && list.Rooms != null,
+                list?.Rooms == null ? null : "rooms",
+                "rooms"));
+
+            var opened = await JestSDK.Instance.Chat.OpenRoom("sdk-regression-not-a-room");
+            assertions.Add(RegressionAssertion.Equal(
+                "chat open room reports false for a room the player is not in",
+                opened?.Opened,
+                false));
+
+            return assertions;
         }
 
         private static Task<List<RegressionAssertion>> RunHapticsScenario()

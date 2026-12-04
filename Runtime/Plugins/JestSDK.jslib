@@ -438,6 +438,25 @@ mergeInto(LibraryManager.library, {
     });
   },
 
+  JS_listMyChatRooms__deps: ['$JestSDKHelper'],
+  JS_listMyChatRooms: function (taskPtr, successCallback, errorCallback) {
+    JestSDKHelper.callStringTask(taskPtr, successCallback, errorCallback, function () {
+      return JestSDKHelper.getSdk().chat.listMyRooms().then(function (result) {
+        return JSON.stringify(result);
+      });
+    });
+  },
+
+  JS_openChatRoom__deps: ['$JestSDKHelper'],
+  JS_openChatRoom: function (taskPtr, room, successCallback, errorCallback) {
+    JestSDKHelper.callStringTask(taskPtr, successCallback, errorCallback, function () {
+      var roomId = UTF8ToString(room);
+      return JestSDKHelper.getSdk().chat.openRoom(roomId ? { room: roomId } : {}).then(function (result) {
+        return JSON.stringify(result);
+      });
+    });
+  },
+
   JS_redirectToGame__deps: ['$JestSDKHelper'],
   JS_redirectToGame: function (optionsJson) {
     var sdk = JestSDKHelper.getSdk();

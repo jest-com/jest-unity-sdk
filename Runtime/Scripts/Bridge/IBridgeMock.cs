@@ -146,6 +146,19 @@ namespace com.jest.sdk
         string GetShareImageResponse(string optionsJson);
 
         /// <summary>
+        /// Retrieves the player's chat rooms.
+        /// </summary>
+        /// <returns>A JSON string with a <c>rooms</c> array.</returns>
+        string GetListMyChatRoomsResponse();
+
+        /// <summary>
+        /// Retrieves the result of opening a chat room.
+        /// </summary>
+        /// <param name="room">The room id, or an empty string for the game's own room.</param>
+        /// <returns>A JSON string with an <c>opened</c> flag.</returns>
+        string GetOpenChatRoomResponse(string room);
+
+        /// <summary>
         /// Redirects to another game or the flagship game.
         /// </summary>
         /// <param name="optionsJson">A JSON string containing redirect options.</param>

@@ -48,6 +48,11 @@ namespace com.jest.sdk
         public readonly Social Social = new();
 
         /// <summary>
+        /// Provides access to the player's chat rooms and the platform's chat screen.
+        /// </summary>
+        public readonly Chat Chat = new();
+
+        /// <summary>
         /// Provides access to internal/experimental SDK functionality.
         /// These methods may change without notice.
         /// </summary>
